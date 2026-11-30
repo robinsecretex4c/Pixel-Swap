@@ -2,6 +2,7 @@ Shader "Pixel Swap/Rift Surface"
 {
     Properties
     {
+        [MainTexture] [NoScaleOffset] _BaseMap ("Pixel Pattern", 2D) = "gray" {}
         _StoneDark ("Stone shadows", Color) = (0.06, 0.037, 0.106, 1)
         _StoneLight ("Stone highlights", Color) = (0.26, 0.18, 0.38, 1)
         _FogColor ("Distance haze", Color) = (0.24, 0.075, 0.21, 1)
@@ -24,9 +25,13 @@ Shader "Pixel Swap/Rift Surface"
             ZWrite On
 
             HLSLPROGRAM
+            #pragma target 3.0
             #pragma vertex Vertex
             #pragma fragment Fragment
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+            TEXTURE2D(_BaseMap);
+            SAMPLER(sampler_BaseMap);
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _StoneDark;
@@ -61,49 +66,46 @@ Shader "Pixel Swap/Rift Surface"
                 return output;
             }
 
-            float Hash(float2 point)
+            float RiftHash(float2 cell)
             {
-                return frac(sin(dot(point, float2(37.71, 97.17))) * 15341.37);
+                return frac(sin(dot(cell, float2(37.71, 97.17))) * 15341.37);
             }
 
-            float2 FaceCoordinates(float3 point, float3 normal)
+            float2 FaceCoordinates(float3 positionWS, float3 normal)
             {
                 if (abs(normal.y) > 0.5)
-                    return point.xz;
-                return abs(normal.x) > 0.5 ? point.zy : point.xy;
+                    return positionWS.xz;
+                return abs(normal.x) > 0.5 ? positionWS.zy : positionWS.xy;
             }
 
-            half3 Basalt(float3 point, float3 normal)
+            half3 Basalt(float3 positionWS, float3 normal)
             {
-                float2 grid = FaceCoordinates(point, normal) / max(0.1, _CellSize);
+                float2 grid = FaceCoordinates(positionWS, normal) / max(0.1, _CellSize);
                 float2 cell = floor(grid);
-                float2 pixel = floor(grid * 12.0);
-                float2 inset = frac(grid);
-                float2 seam = min(inset, 1.0 - inset);
-                float variation = 0.28 + 0.43 * Hash(cell) + 0.19 * Hash(floor(pixel / 3.0));
-                variation += 0.09 * step(0.88, Hash(pixel));
+                // One repeat contains four by four blocks, independent of object scale.
+                half textureValue = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, grid * 0.25).r;
+                half variation = 0.15 + 0.70 * textureValue + 0.15 * RiftHash(cell);
                 half3 stone = lerp(_StoneDark.rgb, _StoneLight.rgb, saturate(variation));
 
                 half key = saturate(dot(normal, normalize(float3(-0.65, 0.89, -0.36))));
                 stone *= 0.66 + 0.66 * key;
-                stone *= lerp(0.61, 1.0, smoothstep(0.025, 0.074, min(seam.x, seam.y)));
-                stone += _StoneLight.rgb * 0.22 * step(0.91, max(inset.x, inset.y)) * key;
 
                 // The river lights the undersides along the bottom of the canyon.
-                half warm = saturate(1.0 - (point.y + 2.45) / 6.0) * _Heat;
+                half warm = saturate(1.0 - (positionWS.y + 2.45) / 6.0) * _Heat;
                 return stone + half3(0.21, 0.018, 0.007) * warm * (1.0 - 0.44 * abs(normal.y));
             }
 
-            half3 Lava(float3 point, float3 normal)
+            half3 Lava(float3 positionWS, float3 normal)
             {
-                float2 surface = floor(FaceCoordinates(point, normal) * 6.0) / 6.0;
+                float2 surface = floor(FaceCoordinates(positionWS, normal) * 6.0) / 6.0;
                 bool river = abs(normal.y) > 0.5;
                 float travel = _Time.y * _FlowSpeed * (river ? -0.65 : 2.3);
                 float2 flow = float2(surface.x, surface.y + travel);
                 float bend = 0.85 * sin(flow.y * 0.43) + 0.22 * sin(flow.y * 1.8 + surface.x);
                 float streak = sin(flow.x * 2.1 + bend + sin(flow.y * 0.92) * 0.87);
                 float eddies = sin(flow.x * 0.81 - flow.y * 1.34);
-                float heat = 0.53 + 0.26 * streak + 0.14 * eddies + 0.11 * Hash(floor(surface * 6.0));
+                half textureValue = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, flow * float2(0.28, 0.16)).r;
+                float heat = 0.39 + 0.23 * streak + 0.11 * eddies + 0.37 * textureValue;
                 half3 crust = half3(0.32, 0.015, 0.029);
                 half3 red = half3(0.91, 0.048, 0.008);
                 half3 gold = half3(1.0, 0.48, 0.035);
