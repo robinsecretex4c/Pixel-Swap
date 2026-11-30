@@ -26,6 +26,7 @@ namespace PixelSwap
         internal static bool RiftCleared { get; set; }
         public int Hearts => hearts;
         public bool IsTransitioning { get; private set; }
+        internal bool CanEnterPortal => !IsTransitioning && !IsRecovering;
         public abstract bool FlatWorld { get; }
         protected Transform Visual => visual;
         protected Vector3 Spawn => spawn;

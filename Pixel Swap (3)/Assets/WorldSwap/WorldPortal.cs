@@ -27,7 +27,7 @@ namespace PixelSwap
                 pulse.localScale = Vector3.Scale(pulseScale, new Vector3(size, size, 1f));
             }
 
-            if (hero == null || doorway == null || hero.IsTransitioning || hero.Hearts <= 0 || (hero.FlatWorld && SwapHero.RiftCleared))
+            if (hero == null || doorway == null || !hero.CanEnterPortal || (hero.FlatWorld && SwapHero.RiftCleared))
                 return;
 
             Vector3 difference = hero.transform.position - doorway.position;
