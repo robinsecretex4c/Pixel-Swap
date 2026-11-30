@@ -19,6 +19,9 @@ namespace PixelSwap
         public static bool JumpPressed => Keyboard.current?.spaceKey.wasPressedThisFrame == true ||
             Gamepad.current?.buttonSouth.wasPressedThisFrame == true;
 
+        public static bool DashPressed => Keyboard.current?.shiftKey.wasPressedThisFrame == true ||
+            Gamepad.current?.buttonWest.wasPressedThisFrame == true;
+
         public static bool ResetPressed => Keyboard.current?.rKey.wasPressedThisFrame == true;
 
         private static float Axis(bool positive, bool negative) => (positive ? 1f : 0f) - (negative ? 1f : 0f);

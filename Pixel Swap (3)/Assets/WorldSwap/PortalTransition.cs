@@ -17,7 +17,7 @@ namespace PixelSwap
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatic() => active = null;
 
-        internal static void Begin(SwapHero hero, string scenePath, Vector3 doorway)
+        internal static void Begin(SwapHero hero, string scenePath, Vector3 doorway, bool clearsRift)
         {
             if (active != null)
                 return;
@@ -31,7 +31,7 @@ namespace PixelSwap
             active = root.AddComponent<PortalTransition>();
             DontDestroyOnLoad(root);
             active.destination = scenePath;
-            active.StartCoroutine(active.Travel(hero, doorway));
+            active.StartCoroutine(active.Travel(hero, doorway, clearsRift));
         }
 
         internal static bool TryGetArrival(string sceneName, out PortalTransition transition)
@@ -48,7 +48,7 @@ namespace PixelSwap
             StartCoroutine(Open(hero));
         }
 
-        private IEnumerator Travel(SwapHero hero, Vector3 doorway)
+        private IEnumerator Travel(SwapHero hero, Vector3 doorway, bool clearsRift)
         {
             yield return hero.EnterPortal(doorway);
             yield return AnimateCover(1f, .28f);
@@ -62,6 +62,7 @@ namespace PixelSwap
                 yield break;
             }
 
+            if (clearsRift) SwapHero.RiftCleared = true;
             yield return operation;
             // A missing receiver must never leave the screen covered.
             yield return null;

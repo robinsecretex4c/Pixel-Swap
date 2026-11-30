@@ -8,6 +8,7 @@ namespace PixelSwap
         [SerializeField] private string destinationScene;
         [SerializeField] private Transform doorway;
         [SerializeField] private Transform pulse;
+        [SerializeField] private bool clearsRift;
         [SerializeField, Min(.1f)] private float radius = .72f;
 
         private Vector3 pulseScale;
@@ -26,7 +27,7 @@ namespace PixelSwap
                 pulse.localScale = Vector3.Scale(pulseScale, new Vector3(size, size, 1f));
             }
 
-            if (hero == null || doorway == null || hero.IsTransitioning)
+            if (hero == null || doorway == null || hero.IsTransitioning || hero.Hearts <= 0 || (hero.FlatWorld && SwapHero.RiftCleared))
                 return;
 
             Vector3 difference = hero.transform.position - doorway.position;
@@ -41,7 +42,7 @@ namespace PixelSwap
             if (canRetry)
             {
                 canRetry = false;
-                PortalTransition.Begin(hero, destinationScene, doorway.position);
+                PortalTransition.Begin(hero, destinationScene, doorway.position, clearsRift);
             }
         }
     }

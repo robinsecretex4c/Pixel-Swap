@@ -45,7 +45,7 @@ namespace PixelSwap
             Quaternion orbitRotation = Quaternion.Euler(pitch, yaw, 0f);
             Vector3 focus = follow.position + Vector3.up * 1.38f;
             Vector3 offset = orbitRotation * Vector3.back;
-            transform.position = Vector3.SmoothDamp(transform.position, focus + offset * distance, ref velocity, .12f);
+            transform.position = Vector3.SmoothDamp(transform.position, focus + offset * distance + Feedback.ShakeOffset, ref velocity, .12f);
             transform.rotation = Quaternion.LookRotation(focus - transform.position, Vector3.up);
         }
     }
