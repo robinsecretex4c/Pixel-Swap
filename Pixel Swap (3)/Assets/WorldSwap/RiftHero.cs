@@ -24,6 +24,7 @@ namespace PixelSwap
         private Vector3 hitDirection;
 
         public override bool FlatWorld => false;
+        internal bool IsDashing => Time.time < dashUntil;
 
         protected override void Awake()
         {

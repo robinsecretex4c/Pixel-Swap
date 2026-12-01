@@ -2,14 +2,18 @@ using UnityEngine;
 
 namespace PixelSwap
 {
-    internal enum GameCue { Step, Jump, DoubleJump, Dash, Land, Hurt, Portal, Arrive, Respawn, Charge, Fire, Impact, Clear }
+    internal enum GameCue
+    {
+        Step, Jump, DoubleJump, Dash, Land, Hurt, Portal, Arrive, Respawn, Charge, Fire, Impact, Clear,
+        BossWarn, BossSlam, BossVolley, BossOpen, BossHit, BossClear, BomberSpot, BomberRush, BomberLava
+    }
 
     public sealed class Feedback : MonoBehaviour
     {
         [SerializeField] private bool flatWorld;
         [SerializeField] private Material particleMaterial;
         private static Feedback current;
-        private readonly AudioClip[] clips = new AudioClip[13];
+        private readonly AudioClip[] clips = new AudioClip[(int)GameCue.BomberLava + 1];
         private AudioSource sound;
         private AudioSource ambience;
         private ParticleSystem sparks;
@@ -92,11 +96,19 @@ namespace PixelSwap
                 current.Burst(position, 2, .4f, .21f, .12f, new Color(1f, .51f, .13f, .72f), Vector3.zero);
         }
 
+        internal static void BomberTrail(Vector3 position, Vector3 direction)
+        {
+            if (current != null)
+                current.Burst(position, 4, 1.65f, .29f, .12f, new Color(.83f, .34f, .83f, .85f), direction);
+        }
+
         private void Emit(GameCue cue, Vector3 position, Vector3 direction)
         {
             float volume = cue == GameCue.Step ? .24f : cue == GameCue.Charge || cue == GameCue.Impact ? .54f : .74f;
             if ((cue == GameCue.Charge || cue == GameCue.Fire || cue == GameCue.Impact) && SwapHero.Current != null)
                 volume *= Mathf.Clamp01(1.05f - Vector3.Distance(position, SwapHero.Current.transform.position) / 21f);
+            if (cue >= GameCue.BossWarn && SwapHero.Current != null)
+                volume *= Mathf.Clamp01(1.15f - Vector3.Distance(position, SwapHero.Current.transform.position) / 25f);
             sound.PlayOneShot(clips[(int)cue], volume);
             switch (cue)
             {
@@ -134,6 +146,40 @@ namespace PixelSwap
                 case GameCue.Charge:
                     Burst(position, 12, 1.3f, .43f, .13f, new Color(1f, .75f, .32f), Vector3.zero);
                     break;
+                case GameCue.BossWarn:
+                    Burst(position, 30, 2.45f, .69f, .16f, new Color(1f, .33f, .10f), Vector3.up);
+                    break;
+                case GameCue.BossSlam:
+                    Burst(position, 74, 6.5f, .51f, .24f, new Color(1f, .26f, .045f), Vector3.up * 1.7f);
+                    Burst(position, 31, 3.3f, .75f, .29f, new Color(.45f, .18f, .15f), Vector3.up * .8f);
+                    shake = .085f * volume;
+                    break;
+                case GameCue.BossVolley:
+                    Burst(position, 39, 3.8f, .42f, .15f, new Color(1f, .56f, .12f), Vector3.up);
+                    break;
+                case GameCue.BossOpen:
+                    Burst(position, 21, 1.35f, .65f, .14f, new Color(.21f, 1f, .81f), Vector3.up * .6f);
+                    break;
+                case GameCue.BossHit:
+                    Burst(position, 47, 5.2f, .56f, .22f, new Color(.34f, 1f, .87f), Vector3.up * 2f);
+                    shake = .074f * volume;
+                    break;
+                case GameCue.BossClear:
+                    Burst(position, 95, 6.35f, 1.10f, .28f, new Color(1f, .53f, .11f), Vector3.up * 3f);
+                    Burst(position, 61, 3.15f, 1.45f, .14f, new Color(.22f, 1f, .82f), Vector3.up * 4.2f);
+                    shake = .10f * volume;
+                    break;
+                case GameCue.BomberSpot:
+                    Burst(position, 14, 1.3f, .40f, .12f, new Color(1f, .37f, .77f), Vector3.up * 2.45f);
+                    break;
+                case GameCue.BomberRush:
+                    Burst(position, 26, 3.7f, .39f, .18f, new Color(.84f, .38f, 1f), direction * 2f);
+                    break;
+                case GameCue.BomberLava:
+                    Burst(position, 58, 4.1f, .57f, .21f, new Color(1f, .32f, .07f), Vector3.up * 3.1f);
+                    Burst(position, 24, 1.8f, .92f, .22f, new Color(.56f, .40f, .53f), Vector3.up * 2.4f);
+                    shake = .062f * volume;
+                    break;
                 case GameCue.Fire:
                 case GameCue.Impact:
                     Burst(position, 15, 3f, .30f, .14f, new Color(1f, .57f, .20f), direction);
@@ -169,7 +215,20 @@ namespace PixelSwap
             float[] noise = { .36f, .11f, .07f, .47f, .33f, .22f, .12f, .11f, .32f, .04f, .28f, .42f, .04f };
             const int sampleRate = 24000;
             int id = (int)cue;
-            int length = Mathf.CeilToInt(sampleRate * duration[id]);
+            (float seconds, float low, float high, float grit) = cue switch
+            {
+                GameCue.BossWarn => (.98f, 81f, 410f, .06f),
+                GameCue.BossSlam => (.82f, 102f, 37f, .49f),
+                GameCue.BossVolley => (.36f, 510f, 133f, .28f),
+                GameCue.BossOpen => (.50f, 480f, 829f, .025f),
+                GameCue.BossHit => (.60f, 395f, 91f, .35f),
+                GameCue.BossClear => (1.43f, 175f, 690f, .11f),
+                GameCue.BomberSpot => (.34f, 490f, 990f, .06f),
+                GameCue.BomberRush => (.41f, 582f, 105f, .30f),
+                GameCue.BomberLava => (.76f, 194f, 49f, .68f),
+                _ => (duration[id], start[id], end[id], noise[id])
+            };
+            int length = Mathf.CeilToInt(sampleRate * seconds);
             float[] samples = new float[length];
             System.Random random = new System.Random(900 + id);
             float phase = 0f;
@@ -178,21 +237,27 @@ namespace PixelSwap
             {
                 float t = (float)i / length;
                 float dt = (float)i / sampleRate;
-                float glide = Mathf.SmoothStep(start[id], end[id], t);
+                float glide = Mathf.SmoothStep(low, high, t);
                 phase += Mathf.PI * 2f * glide / sampleRate;
                 smoothNoise = Mathf.Lerp(smoothNoise, (float)random.NextDouble() * 2f - 1f, .34f);
                 float harmonic = Mathf.Sin(phase) * .55f + Mathf.Sin(phase * 2f) * .15f +
                     Mathf.Sin(phase * 3.01f) * .11f;
                 float attack = Mathf.Clamp01(dt / .008f);
                 float tail = Mathf.Pow(1f - t, cue == GameCue.Portal || cue == GameCue.Charge ? 1f : 2.1f);
-                float tone = harmonic * (.86f - noise[id]) + smoothNoise * noise[id];
+                float tone = harmonic * (.86f - grit) + smoothNoise * grit;
+                if (cue == GameCue.BossWarn || cue == GameCue.BomberSpot)
+                    tone *= .65f + .35f * Mathf.Cos(t * Mathf.PI * (cue == GameCue.BossWarn ? 11f : 5f));
+                if (cue == GameCue.BossSlam || cue == GameCue.BomberLava)
+                    tone += Mathf.Sin(dt * Mathf.PI * 94f) * .44f * (1f - t);
+                if (cue == GameCue.BossOpen || cue == GameCue.BossClear)
+                    tone += Mathf.Sin(phase * 2.001f) * .19f * Mathf.Sin(t * Mathf.PI);
                 if (cue == GameCue.DoubleJump || cue == GameCue.Portal || cue == GameCue.Arrive || cue == GameCue.Clear)
                     tone += Mathf.Sin(phase * 1.498f) * .25f * Mathf.Sin(t * Mathf.PI);
                 float bass = cue == GameCue.Land || cue == GameCue.Hurt || cue == GameCue.Impact || cue == GameCue.Dash
                     ? Mathf.Sin(dt * Mathf.PI * 104f) * .27f * (1f - t) : 0f;
                 samples[i] = (tone + bass) * attack * tail * .73f;
                 int echo = (int)(sampleRate * .046f);
-                if (i >= echo && duration[id] >= .24f && i < length - 1)
+                if (i >= echo && seconds >= .24f && i < length - 1)
                     samples[i] += samples[i - echo] * .18f * (1f - t);
             }
             AudioClip clip = AudioClip.Create(cue.ToString(), length, 1, sampleRate, false);

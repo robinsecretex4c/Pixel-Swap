@@ -9,6 +9,7 @@ namespace PixelSwap
         [SerializeField] private Transform doorway;
         [SerializeField] private Transform pulse;
         [SerializeField] private bool clearsRift;
+        [SerializeField] private RiftBoss bossToDefeat;
         [SerializeField, Min(.1f)] private float radius = .72f;
 
         private Vector3 pulseScale;
@@ -27,7 +28,8 @@ namespace PixelSwap
                 pulse.localScale = Vector3.Scale(pulseScale, new Vector3(size, size, 1f));
             }
 
-            if (hero == null || doorway == null || !hero.CanEnterPortal || (hero.FlatWorld && SwapHero.RiftCleared))
+            if (hero == null || doorway == null || !hero.CanEnterPortal || (hero.FlatWorld && SwapHero.RiftCleared) ||
+                (bossToDefeat != null && !bossToDefeat.IsDefeated))
                 return;
 
             Vector3 difference = hero.transform.position - doorway.position;

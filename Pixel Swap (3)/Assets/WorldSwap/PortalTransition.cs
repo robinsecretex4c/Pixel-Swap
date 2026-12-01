@@ -68,7 +68,9 @@ namespace PixelSwap
             yield return null;
             if (!revealed)
             {
-                Debug.LogError($"Pixel Swap: aucun Mob 1 trouve dans {destination}.");
+                // The training scene has a static hero until the team wires its 2D controller.
+                if (!clearsRift)
+                    Debug.LogError($"Pixel Swap: aucun personnage de transition trouve dans {destination}.");
                 yield return AnimateCover(0f, .25f);
                 Destroy(gameObject);
             }
