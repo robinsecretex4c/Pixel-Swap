@@ -17,14 +17,22 @@ namespace PixelSwap
         private float nextTrail;
         private float nextStep;
         private float hitUntil;
+        private float hitSpeed;
+        private int dashFrame = -1;
         private int jumps;
         private bool canDash;
         private bool wasGrounded;
         private Vector3 dashDirection;
+        private Vector3 dashStart;
         private Vector3 hitDirection;
 
         public override bool FlatWorld => false;
-        internal bool IsDashing => Time.time < dashUntil;
+        internal bool TryGetDashSegment(out Vector3 from, out Vector3 to)
+        {
+            from = dashStart;
+            to = transform.position;
+            return dashFrame == Time.frameCount && (to - from).sqrMagnitude > .0001f;
+        }
 
         protected override void Awake()
         {
@@ -66,7 +74,7 @@ namespace PixelSwap
             if (now < hitUntil)
             {
                 vertical -= 23f * dt;
-                controller.Move((hitDirection * 5.2f + Vector3.up * vertical) * dt);
+                controller.Move((hitDirection * hitSpeed + Vector3.up * vertical) * dt);
                 return;
             }
 
@@ -84,6 +92,8 @@ namespace PixelSwap
             if (now < dashUntil)
             {
                 Visual.rotation = Quaternion.LookRotation(dashDirection);
+                dashStart = transform.position;
+                dashFrame = Time.frameCount;
                 controller.Move(dashDirection * (16.8f * dt) + Vector3.down * (.45f * dt));
                 if (now >= nextTrail)
                 {
@@ -126,17 +136,30 @@ namespace PixelSwap
                 Visual.rotation = Quaternion.LookRotation(direction);
         }
 
-        protected override void ApplyHit(Vector3 direction)
+        internal void ReboundFromBoss(Vector3 impact, Vector3 outward)
+        {
+            controller.Move(impact - transform.position);
+            StartRecoil(outward, 10.8f, .24f, 4.7f);
+            groundedUntil = bufferedUntil = float.NegativeInfinity;
+            Pose(HeroAction.Hurt, .34f);
+        }
+
+        protected override void ApplyHit(Vector3 direction) => StartRecoil(direction, 5.2f, .19f, 4.1f);
+
+        private void StartRecoil(Vector3 direction, float speed, float duration, float lift)
         {
             dashUntil = 0f;
+            dashFrame = -1;
             hitDirection = direction;
-            hitUntil = Time.time + .19f;
-            vertical = 4.1f;
+            hitSpeed = speed;
+            hitUntil = Time.time + duration;
+            vertical = lift;
         }
 
         protected override void ResetMotor()
         {
             vertical = 0f;
+            dashFrame = -1;
             canDash = true;
             jumps = 0;
             wasGrounded = false;

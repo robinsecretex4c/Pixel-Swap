@@ -102,6 +102,13 @@ namespace PixelSwap
                 current.Burst(position, 4, 1.65f, .29f, .12f, new Color(.83f, .34f, .83f, .85f), direction);
         }
 
+        internal static void BossArmorBreak(Vector3 position, Vector3 outward)
+        {
+            if (current == null) return;
+            current.Burst(position, 26, 4.1f, .74f, .23f, new Color(.40f, 1f, .86f), outward * 3f + Vector3.up * 1.9f);
+            current.Burst(position, 31, 5.5f, .59f, .17f, new Color(1f, .20f, .08f), outward * 2f + Vector3.up * 2.4f);
+        }
+
         private void Emit(GameCue cue, Vector3 position, Vector3 direction)
         {
             float volume = cue == GameCue.Step ? .24f : cue == GameCue.Charge || cue == GameCue.Impact ? .54f : .74f;
@@ -161,8 +168,8 @@ namespace PixelSwap
                     Burst(position, 21, 1.35f, .65f, .14f, new Color(.21f, 1f, .81f), Vector3.up * .6f);
                     break;
                 case GameCue.BossHit:
-                    Burst(position, 47, 5.2f, .56f, .22f, new Color(.34f, 1f, .87f), Vector3.up * 2f);
-                    shake = .074f * volume;
+                    Burst(position, 47, 5.2f, .56f, .22f, new Color(1f, .41f, .16f), direction * 2.8f + Vector3.up * 2f);
+                    shake = .106f * volume;
                     break;
                 case GameCue.BossClear:
                     Burst(position, 95, 6.35f, 1.10f, .28f, new Color(1f, .53f, .11f), Vector3.up * 3f);
