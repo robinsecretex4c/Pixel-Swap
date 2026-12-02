@@ -1,0 +1,49 @@
+using PixelSwap;
+using UnityEngine;
+
+public class Déplacement_Mob_1 : MonoBehaviour
+{
+    public Transform pointStart;
+    public Transform pointEnd;
+    public float vitesse;
+    private Vector3 destinationActuelle;
+    bool versend;
+    
+    
+        
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+     
+        
+        destinationActuelle = pointStart.position;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+        transform.position = Vector3.MoveTowards(transform.position, destinationActuelle, vitesse * Time.deltaTime);
+        if (transform.position == destinationActuelle)
+        {
+            if (versend == false)
+             {
+                destinationActuelle = pointEnd.position;
+                    versend = true;
+             }
+            else 
+             {
+                destinationActuelle = pointStart.position;
+                versend = false;
+             }
+        }
+           
+
+            
+        
+
+      
+         
+    
+    }
+}
