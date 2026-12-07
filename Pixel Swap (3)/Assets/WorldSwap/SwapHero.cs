@@ -28,6 +28,7 @@ namespace PixelSwap
         public bool IsTransitioning { get; private set; }
         internal bool CanEnterPortal => !IsTransitioning && !IsRecovering;
         public abstract bool FlatWorld { get; }
+        protected virtual bool UsesSharedDamage => true;
         protected Transform Visual => visual;
         protected Vector3 Spawn => spawn;
         protected bool FaceRight { get; set; }
@@ -82,7 +83,7 @@ namespace PixelSwap
 
         public bool TryDamage(Vector3 source)
         {
-            if (IsTransitioning || IsRecovering || Time.time < immuneUntil)
+            if (!UsesSharedDamage || IsTransitioning || IsRecovering || Time.time < immuneUntil)
                 return false;
             hearts--;
             immuneUntil = Time.time + 1.15f;

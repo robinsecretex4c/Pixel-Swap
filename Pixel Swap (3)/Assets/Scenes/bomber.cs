@@ -3,6 +3,7 @@ using UnityEngine;
 public class bombercomportement : MonoBehaviour
 {
     public Transform Hero;
+    public Viejoueur vieDuHero;
     public float ecartX;
     public float distanceX;
     public float ecartY;
@@ -57,7 +58,9 @@ public class bombercomportement : MonoBehaviour
         if (Collision.gameObject == Hero.gameObject)
         {
             Debug.Log("Le héro est toucher");
-            Destroy(gameObject);
+            vieDuHero.PerdreUnCoeur();
+            Debug.Log("il reste" + vieDuHero.coeurs + "coeurs");
+                Destroy(gameObject);
         }
     }
 

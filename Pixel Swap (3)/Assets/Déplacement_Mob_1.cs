@@ -8,10 +8,12 @@ public class Déplacement_Mob_1 : MonoBehaviour
     public float vitesse;
     private Vector3 destinationActuelle;
     bool versend;
-    
-    
-        
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public Rigidbody2D corps;
+    public Viejoueur vieDuHero;
+
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
      
@@ -37,13 +39,12 @@ public class Déplacement_Mob_1 : MonoBehaviour
                 versend = false;
              }
         }
-           
-
-            
-        
-
-      
-         
-    
+    }
+    void OnTriggerEnter2D(Collider2D Collision)
+    {
+        if (Collision.gameObject == vieDuHero.gameObject)
+        {
+            Debug.Log("mob1 conctact");
+        }
     }
 }
