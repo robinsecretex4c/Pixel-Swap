@@ -10,6 +10,9 @@ public class Déplacement_Mob_1 : MonoBehaviour
     bool versend;
     public Rigidbody2D corps;
     public Viejoueur vieDuHero;
+    public BoxCollider2D zoneDuMob;
+    public float CDHit = 1.5f;
+    private float HitAutorise;
 
 
 
@@ -42,9 +45,10 @@ public class Déplacement_Mob_1 : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D Collision)
     {
-        if (Collision.gameObject == vieDuHero.gameObject)
+        if (Collision.gameObject == vieDuHero.gameObject && Time.time >= HitAutorise)
         {
-            Debug.Log("mob1 conctact");
+            vieDuHero.PerdreUnCoeur();
+              HitAutorise = CDHit + Time.time;
         }
     }
 }

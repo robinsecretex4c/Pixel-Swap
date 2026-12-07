@@ -8300,7 +8300,7 @@ Transform:
   m_GameObject: {fileID: 527203754}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.5249996, y: -0.33599997, z: 0}
+  m_LocalPosition: {x: -0.5249996, y: -0.12, z: 0}
   m_LocalScale: {x: 0.20507812, y: 0.415625, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9883,7 +9883,7 @@ Transform:
   m_GameObject: {fileID: 620028188}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.317, y: -1.5545, z: 0.14}
+  m_LocalPosition: {x: -3.325, y: -1.5545, z: 4.994}
   m_LocalScale: {x: 0.12862559, y: 0.8170771, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10869,7 +10869,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.7, y: 0.14, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7730361, y: 0.6650055, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 710000011}
@@ -10887,7 +10887,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 1.25
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 2.45
@@ -10964,7 +10964,7 @@ MonoBehaviour:
   jumpForce: 9.6
   isGrounded: 1
   jumpCount: 0
-  dashForce: 16.8
+  dashForce: 5
   moveForce: 20
   direction: 1
 --- !u!114 &710000005
@@ -12427,6 +12427,7 @@ GameObject:
   - component: {fileID: 710013002}
   - component: {fileID: 710013003}
   - component: {fileID: 710013004}
+  - component: {fileID: 710013005}
   m_Layer: 0
   m_Name: Mob 1 - Patrouille 01
   m_TagString: Untagged
@@ -12443,11 +12444,10 @@ Transform:
   m_GameObject: {fileID: 710013000}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.29, y: 0.03, z: 0}
+  m_LocalPosition: {x: 7.29, y: -0.009, z: 0}
   m_LocalScale: {x: 0.567031, y: 0.50128776, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2027429824}
+  m_Children: []
   m_Father: {fileID: 119908653}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &710013002
@@ -12525,19 +12525,102 @@ MonoBehaviour:
   pointStart: {fileID: 1910457147}
   pointEnd: {fileID: 307505517}
   vitesse: 2
---- !u!114 &710013004
-MonoBehaviour:
+  corps: {fileID: 0}
+  vieDuHero: {fileID: 710000007}
+  zoneDuMob: {fileID: 710013004}
+  CDHit: 1.5
+--- !u!61 &710013004
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 710013000}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69d37099e1e7fe747bff59f3ee107718, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  Check: {fileID: 2027429825}
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.4223712, y: 0.601649}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 1.4247059, y: 1.73}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.2670239, y: 1.2351466}
+  m_EdgeRadius: 0
+--- !u!61 &710013005
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 710013000}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.4233017, y: 0.59827626}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 1.4247059, y: 1.73}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.27681053, y: 1.2273824}
+  m_EdgeRadius: 0
 --- !u!1 &710013020
 GameObject:
   m_ObjectHideFlags: 0
@@ -14248,6 +14331,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::bombercomportement
   Hero: {fileID: 710000001}
+  vieDuHero: {fileID: 710000007}
   ecartX: 0
   distanceX: 0
   ecartY: 0
@@ -14257,7 +14341,6 @@ MonoBehaviour:
   dureePause: 0.5
   corps: {fileID: 740000005}
   vitesseCharge: 6
-  vieDuHero: {fileID: 710000007}
 --- !u!61 &740000004
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -26157,7 +26240,7 @@ Transform:
   m_GameObject: {fileID: 1353073654}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.13320017, y: 3.2525, z: 0}
+  m_LocalPosition: {x: -0.134, y: 3.2525, z: 0}
   m_LocalScale: {x: 0.88999456, y: 0.5024229, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36830,99 +36913,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &2027429823
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2027429824}
-  - component: {fileID: 2027429826}
-  - component: {fileID: 2027429825}
-  m_Layer: 0
-  m_Name: TriggerBox
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2027429824
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2027429823}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 710013001}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2027429825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2027429823}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09d9049ff980c5b4f9936be215ab9299, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  isHit: 0
-  hitbox: {fileID: 2027429826}
---- !u!61 &2027429826
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2027429823}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.06, y: -0.12}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.0658646, y: 0.3052069}
-  m_EdgeRadius: 0
 --- !u!1 &2029831642
 GameObject:
   m_ObjectHideFlags: 0
