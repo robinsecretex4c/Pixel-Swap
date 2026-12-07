@@ -8,7 +8,7 @@ public class Deplacement2D : MonoBehaviour
     public bool isGrounded = true;
     public int jumpCount;
     public float dashForce = 16.8f;
-    public float moveForce = 20f;
+    public float moveSpeed = 5f;
     public float direction = 1f;
 
     public event System.Action Dashed;
@@ -18,6 +18,7 @@ public class Deplacement2D : MonoBehaviour
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
+
         if (keyboard == null)
         {
             movement = 0f;
@@ -27,31 +28,46 @@ public class Deplacement2D : MonoBehaviour
         bool right = keyboard.dKey.isPressed;
         bool left = keyboard.aKey.isPressed;
         movement = (right ? 1f : 0f) - (left ? 1f : 0f);
-        if (movement != 0f)
-            direction = movement;
 
-        ApplyActions(keyboard.spaceKey.wasPressedThisFrame, keyboard.leftShiftKey.wasPressedThisFrame);
+        if (movement != 0f)
+        {
+            direction = movement;
+        }
+
+        ApplyActions(
+            keyboard.spaceKey.wasPressedThisFrame,
+            keyboard.leftShiftKey.wasPressedThisFrame
+        );
     }
 
     private void ApplyActions(bool jumpPressed, bool dashPressed)
     {
+        // Saut + double saut
         if (jumpPressed && jumpCount < 2)
         {
-            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isGrounded = false;
             jumpCount++;
         }
 
+        // Dash
         if (dashPressed)
         {
-            rb.AddForce(Vector2.right * direction * dashForce, ForceMode2D.Impulse);
+            rb.AddForce(
+                Vector2.right * direction * dashForce,
+                ForceMode2D.Impulse
+            );
             Dashed?.Invoke();
         }
     }
 
     private void FixedUpdate()
     {
-        rb.AddForce(Vector2.right * movement * moveForce);
+        // Déplacement gauche / droite
+        rb.linearVelocity = new Vector2(
+            movement * moveSpeed,
+            rb.linearVelocity.y
+        );
     }
 
     private void OnDisable()
@@ -66,11 +82,12 @@ public class Deplacement2D : MonoBehaviour
 
         for (int i = 0; i < collision.contactCount; i++)
         {
-            if (collision.GetContact(i).normal.y <= .5f) continue;
+            if (collision.GetContact(i).normal.y <= .5f)
+                continue;
+
             isGrounded = true;
             jumpCount = 0;
             return;
         }
     }
 }
-
