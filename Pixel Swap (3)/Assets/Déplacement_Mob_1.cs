@@ -8,7 +8,7 @@ public class Déplacement_Mob_1 : MonoBehaviour
     public float vitesse;
     private Vector3 destinationActuelle;
     bool versend;
-    public Rigidbody2D corps;
+    public BoxCollider2D corps;
     public Viejoueur vieDuHero;
     public BoxCollider2D zoneDuMob;
     public float CDHit = 1.5f;
@@ -45,7 +45,7 @@ public class Déplacement_Mob_1 : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D Collision)
     {
-        if (Collision.gameObject == vieDuHero.gameObject && Time.time >= HitAutorise)
+        if (Collision.gameObject == vieDuHero.gameObject && Time.time >= HitAutorise && Collision.gameObject == vieDuHero.gameObject && Collision.attachedRigidbody.linearVelocityY >= 0)
         {
             vieDuHero.PerdreUnCoeur();
               HitAutorise = CDHit + Time.time;
