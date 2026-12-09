@@ -10,6 +10,13 @@ public class Deplacement2D : MonoBehaviour
     public float dashForce = 16.8f;
     public float moveSpeed = 5f;
     public float direction = 1f;
+    private bool isDashing = false;
+    public float dashDuration = 0.2f;
+    private bool isTouchingWall = false;
+    private float wallDirection;
+    public float wallJumpForce;
+    private bool isWallJumping = false;
+    public float wallJumpDuration = 0.2f;
 
     public event System.Action Dashed;
 
@@ -43,31 +50,58 @@ public class Deplacement2D : MonoBehaviour
     private void ApplyActions(bool jumpPressed, bool dashPressed)
     {
         // Saut + double saut
-        if (jumpPressed && jumpCount < 2)
+        if (jumpPressed && jumpCount < 2 && !isTouchingWall)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isGrounded = false;
             jumpCount++;
         }
+            if (jumpPressed && isTouchingWall && wallDirection < 0)
+            {
+                Debug.Log("WALL JUMP !");
+                isWallJumping = true;
+                StartCoroutine(StopWallJump());
+                rb.linearVelocity = new Vector2(wallDirection * wallJumpForce, jumpForce);
+                isTouchingWall = false;
+            }
+
+        if (jumpPressed && isTouchingWall && wallDirection > 0)
+        {
+            isWallJumping = true;
+            StartCoroutine(StopWallJump());
+            rb.linearVelocity = new Vector2(wallDirection * wallJumpForce, jumpForce);
+            isTouchingWall = false;
+        }
 
         // Dash
         if (dashPressed)
         {
-            rb.AddForce(
-                Vector2.right * direction * dashForce,
-                ForceMode2D.Impulse
-            );
+            isDashing = true;
+            rb.linearVelocity = new Vector2(direction * dashForce, rb.linearVelocity.y);
+            StartCoroutine(StopDash());
             Dashed?.Invoke();
         }
+    }
+
+    private System.Collections.IEnumerator StopDash()
+    {
+        yield return new WaitForSeconds(dashDuration);
+        isDashing = false;
+    }
+
+    private System.Collections.IEnumerator StopWallJump()
+    {
+        yield return new WaitForSeconds(wallJumpDuration);
+        isWallJumping = false;
     }
 
     private void FixedUpdate()
     {
         // Déplacement gauche / droite
-        rb.linearVelocity = new Vector2(
-            movement * moveSpeed,
-            rb.linearVelocity.y
-        );
+        if (isDashing || isWallJumping)
+            return;
+
+        rb.linearVelocity = new Vector2(movement * moveSpeed,rb.linearVelocity.y);
     }
 
     private void OnDisable()
@@ -82,6 +116,13 @@ public class Deplacement2D : MonoBehaviour
 
         for (int i = 0; i < collision.contactCount; i++)
         {
+            if (Mathf.Abs(collision.GetContact(i).normal.x) > 0.5f)
+            {
+                isTouchingWall = true;
+                Debug.Log("MUR DETECTE");
+                wallDirection = collision.GetContact(i).normal.x;
+                Debug.Log("Wall Direction : " + wallDirection);
+            }
             if (collision.GetContact(i).normal.y <= .5f)
                 continue;
 
@@ -89,5 +130,11 @@ public class Deplacement2D : MonoBehaviour
             jumpCount = 0;
             return;
         }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+
+        isTouchingWall = false;
     }
 }
