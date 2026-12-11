@@ -22,7 +22,5 @@ public class HudCoeurs : MonoBehaviour
         coeur3.enabled = vieDuHero.coeurs >= 3;
         coeur2.enabled = vieDuHero.coeurs >= 2;
         coeur1.enabled = vieDuHero.coeurs >= 1;
-
-
     }
 }
