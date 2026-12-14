@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 2016597264539681515}
   - component: {fileID: 6187560111338791711}
   - component: {fileID: 2781302709242567921}
+  - component: {fileID: -6155207505480189623}
+  - component: {fileID: 6411936566919370491}
   m_Layer: 0
   m_Name: boule de feu 1_0
   m_TagString: Untagged
@@ -27,13 +29,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4363695963835892975}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.91, y: 12.72, z: 0}
-  m_LocalScale: {x: 0.33404, y: 0.30877, z: 1}
+  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
+  m_LocalPosition: {x: -0.91, y: 15, z: 0}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!212 &2016597264539681515
 SpriteRenderer:
   serializedVersion: 3
@@ -83,9 +85,9 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8812671209848276867, guid: d772852de495bad40ac6abb2756d8bce, type: 3}
+  m_Sprite: {fileID: -1640444221254569228, guid: f59ee7769a2317d41a41142758bf56c8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 5.12, y: 5.12}
@@ -157,3 +159,28 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.0054388973, y: -0.22348103}
   m_Radius: 0.6586822
+--- !u!114 &-6155207505480189623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4363695963835892975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71fb91c8c3011bc4e9a4851dc90cdf0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  vieDuHero: {fileID: 0}
+--- !u!114 &6411936566919370491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4363695963835892975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73ca85191c729c4438ff2bb0bed98501, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActionSpriteAnimation

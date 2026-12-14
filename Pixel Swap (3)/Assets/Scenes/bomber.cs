@@ -15,6 +15,9 @@ public class bombercomportement : MonoBehaviour
     private float directionCharge;
     public Rigidbody2D corps;
     public float vitesseCharge;
+    public bool SpriteRenderer = false;
+    public Transform effetMort;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     // Update is called once per frame
@@ -60,7 +63,13 @@ public class bombercomportement : MonoBehaviour
             Debug.Log("Le héro est toucher");
             vieDuHero.PerdreUnCoeur();
             Debug.Log("il reste" + vieDuHero.coeurs + "coeurs");
-                Destroy(gameObject);
+            effetMort.SetParent(null);
+            effetMort.position = transform.position + Vector3.up * 0.5f;
+            
+            effetMort.gameObject.SetActive(true);
+            Destroy(effetMort.gameObject,1f);
+            Destroy(gameObject);
+           
         }
     }
 
