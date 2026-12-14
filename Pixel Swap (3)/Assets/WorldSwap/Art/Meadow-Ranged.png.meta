@@ -136,7 +136,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Meadow-Ranged_0: -399521576447189623
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
